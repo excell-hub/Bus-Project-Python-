@@ -12,10 +12,10 @@ print(welcome)
 for option in options:
     print(option)# we then print  as option, meaning we are outputting each item in the list 
 choice = int(input("What option would you like to pick please, enter either 1 or 2 "))#underneath all this we then use input and allow user to select
-if choice == 1 or choice == 2: #we use an if to introduce error handling just in case 
-    print(("you have selcted: "),options[choice - 1])# we then print its key to know we unindent it as its not longer in the for loop and we do -1 just to make the code more user friendly
+if choice != 1 or choice != 2: #we use an if to introduce error handling just in case 
+    print(("you have selcted: "),options[choice - 1]) # we then print its key to know we unindent it as its not longer in the for loop and we do -1 just to make the code more user friendly
 else:
-    print("this input is incorrect") 
+    print("You have put in an incorrect input choice") 
 
 
 #this is limited because it only considers the two options but what if someone typpes something other than 1 and 2
