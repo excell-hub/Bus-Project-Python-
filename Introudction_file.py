@@ -11,14 +11,17 @@ print(welcome)
 
 #as mentioned we intorudce the programme and use a variable called options carrying the 2 choices the user can make
 #we follow up bny using a for loop FOR every item under the options variable we  call "option"
-for option in options:
-    print(option)
 # we then print  as option, meaning we are outputting each item in the list
 
 #seems as though some of my code has disappeared 
 
 try:
     while True:
+        print("\n"+ "-" * 40) 
+        
+        for option in options:
+            print(option)
+            
         choice = int(input("What option would you like to pick please, enter either 1 or 2 or if you have already selected 3: "))#underneath all this we then use input and allow user to select
         if choice == 1 or choice == 2: #we use an if to introduce error handling just in case
             print(("you have selcted: "),options[choice - 1]) # we then print its key to know we unindent it as its not longer in the for loop and we do -1 just to make the code more user friendly
