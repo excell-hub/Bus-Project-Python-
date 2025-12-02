@@ -8,7 +8,7 @@ options = [("Option 1: Do you want a ticket "), ("Option 2: WHat ticket would yo
 
 #so above we made the varable as to wehere we can ask them if they even want to get a ticket in the first placee and now we will introudce the actual programme
 
-welcome = ("Hey there this is the NCTX bus ticketing system, we ar emore than happy to have you please pick one of the options")
+welcome = ("Hey there this is the NCTX bus ticketing system, we are more than happy to have you please pick one of the options")
 print(welcome)
 
 #as mentioned we intorudce the programme and use a variable called options carrying the 2 choices the user can make
@@ -25,12 +25,5 @@ else:
 #this is limited because it only considers the two options but what if someone typpes something other than 1 and 2
 
 
-
-if choice == 0:
-    print("You chose: Choose a ticket type")
-elif choice == 1:
-    print("You chose: List the ticket types")
-else:
-    print("Invalid choice! Please try again.")
 
 
