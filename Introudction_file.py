@@ -1,10 +1,8 @@
 
-options = ["1 what type of ticket would you like:", "option 2 List all the ticket types"]
+
 
 # we need to first intoruydce the programme itself, wuith it being a ticket machine this means we will need to explain to them what it does
-
-
-options = [("Option 1: Do you want a ticket "), ("Option 2: WHat ticket would you like to get please")]
+options = [("Option 1: Do you want a ticket "), ("Option 2: What ticket would you like to get please"), ("option 3 I have already selected")]
 
 #so above we made the varable as to wehere we can ask them if they even want to get a ticket in the first placee and now we will introudce the actual programme
 
@@ -20,15 +18,16 @@ for option in options:
 #seems as though some of my code has disappeared 
 
 try:
-    choice = int(input("What option would you like to pick please, enter either 1 or 2 "))#underneath all this we then use input and allow user to select
-
-    if choice == 1 or choice == 2: #we use an if to introduce error handling just in case
-        print(("you have selcted: "),options[choice - 1]) # we then print its key to know we unindent it as its not longer in the for loop and we do -1 just to make the code more user friendly
-    else:
-        print("You have put in an incorrect input choice")  #this is limited because it only considers the two options but what if someone typpes something other than 1 and 2
-
- 
-
+    while True:
+        choice = int(input("What option would you like to pick please, enter either 1 or 2 or if you have already selected 3: "))#underneath all this we then use input and allow user to select
+        if choice == 1 or choice == 2: #we use an if to introduce error handling just in case
+            print(("you have selcted: "),options[choice - 1]) # we then print its key to know we unindent it as its not longer in the for loop and we do -1 just to make the code more user friendly
+        elif choice == 3:
+                print("Goodbye!")
+                break
+        else:
+            print("You have put in an incorrect input choice")  #this is limited because it only considers the two options but what if someone typpes something other than 1 and 2
+            
 
 except ValueError:
     print("Please enter a number (1 or 2) not text please") 
