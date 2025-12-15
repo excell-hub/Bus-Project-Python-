@@ -21,6 +21,8 @@ try:
         
         for option in options:
             print(option)
+
+
             
         choice = int(input("What option would you like to pick please, enter either 1 or 2 or if you have already selected 3: "))#underneath all this we then use input and allow user to select
         if choice == 1 or choice == 2: #we use an if to introduce error handling just in case
@@ -34,6 +36,29 @@ try:
 
 except ValueError:# prints if number is not entered 
     print("Please enter a number (1 or 2) not text please") 
+
+class TicketType:
+    def __init__(self,name, price, ticket_id):
+        self.name = name
+        self.price = price
+        self.ticket_id = ticket_id
+
+    def display(self):
+        return f"{self.ticket_id}: {self.name} - £{self.price}"
+
+#now i will just attempt making an object
+
+Ticket1 = TicketType("Adult Day", 5.00, 1)
+Ticket2 = TicketType("Child Day", 3.00, 2)
+Ticket3 = TicketType("Week Pass", 20.00, 3) 
+
+
+
+print(Ticket1.display())
+print(Ticket2.display())
+print(Ticket3.display()) 
+
+
 
 
 
