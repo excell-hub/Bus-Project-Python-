@@ -56,7 +56,12 @@ Ticket3 = TicketType("Week Pass", 20.00, 3)
 
 print(Ticket1.display())
 print(Ticket2.display())
-print(Ticket3.display()) 
+print(Ticket3.display())
+
+print("\n=== Direct Attribute Access ===")
+print(f"Ticket 1 name: {Ticket1.name}")
+print(f"Ticket 2 price: £{Ticket2.price}")
+print(f"Ticket 3 ID: {Ticket3.ticket_id}")
 
 
 
