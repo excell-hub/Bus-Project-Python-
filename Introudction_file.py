@@ -37,18 +37,18 @@ try:
 except ValueError:# prints if number is not entered 
     print("Please enter a number (1 or 2) not text please") 
 
-class TicketType:
-    def __init__(self,name, price, ticket_id):
+class TicketType: #here we are creating a class which is a template that ca be used for ticket types later 
+    def __init__(self,name, price, ticket_id): # defining attributes which are the characteristics 
         self.name = name
         self.price = price
         self.ticket_id = ticket_id
 
-    def display(self):
+    def display(self): #creating a method which is something the object can do in this case it's displaying
         return f"{self.ticket_id}: {self.name} - £{self.price}"
 
 #now i will just attempt making an object
 
-Ticket1 = TicketType("Adult Day", 5.00, 1)
+Ticket1 = TicketType("Adult Day", 5.00, 1) #these are teh actual objects being made 
 Ticket2 = TicketType("Child Day", 3.00, 2)
 Ticket3 = TicketType("Week Pass", 20.00, 3) 
 
