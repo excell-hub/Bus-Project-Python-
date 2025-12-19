@@ -18,6 +18,7 @@ print(welcome)
 try:
     while True:
         print("\n"+ "-" * 40) 
+        
         for option in options:
             print(option)
 
