@@ -41,7 +41,7 @@ try:
             print("THESE ARE ALL THE AVAILBALE TICKETS")
             print("=" * 40)
             for ticket in tickets:
-                print(f" {ticket.display()} ") #using the display method created in the calss file
+                print(f" {ticket.display()} ") #using the display method created in the class file
 
             print("+" * 40) #btw using all of this just helps format everything nicely
 
@@ -53,8 +53,8 @@ try:
 
             #displaying tickets again so they can chose
 
-            for i, tickets in enumerate(ticket, 1): #enumerate just helps with indexing when looping
-                print(f" {i}. {ticket.display()}")
+            for i, single_ticket in enumerate(tickets, 1): #enumerate just helps with indexing when looping
+                print(f" {i}. {single_ticket.display()}")
             print("=" * 40)
             print("(You will be able to purchase soon!)")
 
