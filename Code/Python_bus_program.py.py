@@ -51,13 +51,58 @@ try:
             print("Select A Ticket, Any Ticket :)")
             print("=" * 40)
 
-            #displaying tickets again so they can chose
-
+            #displaying tickets again so they can chose, but this time we use enumerate to index them 
+                                                   #one dictates where it counting/enumerating starts 
             for i, single_ticket in enumerate(tickets, 1): #enumerate just helps with indexing when looping
                 print(f" {i}. {single_ticket.display()}")
-            print("=" * 40)
-            print("(You will be able to purchase soon!)")
 
+            print("=" * 40)
+            
+#allows user to select ticket 
+            try:
+                ticket_choice = int(input(f"which ticket would you like pleasee? (1-{len(tickets)}): "))
+                #handle user inout depending on input 
+                if ticket_choice < 1 or ticket_choice > len(tickets):
+                    print(f"ERROR, Please enter  a ticket that is between 1 and {len(tickets)}")
+                    continue #what this does is it skips, the loop, if the stememnt is true, usually used with if loops
+
+                selected_ticket = tickets[ticket_choice - 1] #we are creating a new variable where
+
+                while True:
+                    try:
+                        quantity = int(input(f"How many '{selected_ticket.name}' tickets?:"))
+                        if quantity <= 0:
+                            print("Quanitity must be 1 at least please")
+                            continue # return wack to while true that starts this speicific, looping until we get a proper number put in
+                        break
+                    except ValueError: #kind of in my head acts as an elif, pairs with the initial try to handle incorrect inputs elif(Just incase) if anything goes wrong
+
+                #well kinda self explanatory but yeah this shows the total 
+                total = selected_ticket.price * quantity #here we are recallign the price attribute from the class
+
+                #reciept
+                print("\n" + "=" * 40)
+                print("NCTX TICKET RECEIPT")
+                print("=" * 40)
+                print(f"Ticket:            {selected_ticket.name}")
+                print(f"Price Each:        £{selected_ticket.price:.2f}")
+                print(f"Quantity:           {quantity")
+                print(f"Total:            {total:.2f}")
+                print("\nThank You For Purchasing")
+                print("=" * 40)
+
+                    # just to confirm and go through with purchase 
+                confirm  = input("\nPlease confirm your purchase? (yes/no):").lower()
+
+                if confirm == "yes" or confirm == "y":
+                    print("Ypur [purchased ticked has been confrimed, thank you for shopping with NCTX!!!")
+                else:
+                    print("Your [urchase has unfortunately been cancelled")
+        
+
+            except ValueError:
+                print("PLease Enter Valid response")     
+                
         elif choice == 3:
             print("\nThank you for using NCTX Bus Ticketing System!")
             print("Goodbye")
