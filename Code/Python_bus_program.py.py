@@ -58,9 +58,9 @@ try:
 
             print("=" * 40)
             
-#allows user to select ticket 
+            #allows user to select ticket 
             try:
-                ticket_choice = int(input(f"which ticket would you like pleasee? (1-{len(tickets)}): "))
+                ticket_choice = int(input(f"\nwhich ticket would you like pleasee? (1-{len(tickets)}): "))
                 #handle user inout depending on input 
                 if ticket_choice < 1 or ticket_choice > len(tickets):
                     print(f"ERROR, Please enter  a ticket that is between 1 and {len(tickets)}")
@@ -76,6 +76,7 @@ try:
                             continue # return wack to while true that starts this speicific, looping until we get a proper number put in
                         break
                     except ValueError: #kind of in my head acts as an elif, pairs with the initial try to handle incorrect inputs elif(Just incase) if anything goes wrong
+                        print("Please enter a valid number")
 
                 #well kinda self explanatory but yeah this shows the total 
                 total = selected_ticket.price * quantity #here we are recallign the price attribute from the class
@@ -86,20 +87,19 @@ try:
                 print("=" * 40)
                 print(f"Ticket:            {selected_ticket.name}")
                 print(f"Price Each:        £{selected_ticket.price:.2f}")
-                print(f"Quantity:           {quantity")
-                print(f"Total:            {total:.2f}")
+                print(f"Quantity:          {quantity}")
+                print(f"Total:             £{total:.2f}")
                 print("\nThank You For Purchasing")
                 print("=" * 40)
 
-                    # just to confirm and go through with purchase 
-                confirm  = input("\nPlease confirm your purchase? (yes/no):").lower()
+                # just to confirm and go through with purchase 
+                confirm = input("\nPlease confirm your purchase? (yes/no): ").lower()
 
                 if confirm == "yes" or confirm == "y":
-                    print("Ypur [purchased ticked has been confrimed, thank you for shopping with NCTX!!!")
+                    print("Your purchased ticked has been confrimed, thank you for shopping with NCTX!!!")
                 else:
-                    print("Your [urchase has unfortunately been cancelled")
+                    print("Your purchase has unfortunately been cancelled")
         
-
             except ValueError:
                 print("PLease Enter Valid response")     
                 
@@ -113,6 +113,4 @@ try:
 
             
 except ValueError:# prints if number is not entered 
-    print("Please enter a number (1 or 2) not text please")
-
-
+    print("Please enter a number (1, 2, or 3), not text please")
