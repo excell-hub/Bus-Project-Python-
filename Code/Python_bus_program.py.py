@@ -1,4 +1,3 @@
-
 from TicketType_Class import TicketType # rearranged my code to start with importing the ticket class 
 import pandas as pd
 
@@ -22,15 +21,15 @@ def load_tickets_from_csv(filename="mobile_products.csv"):
 
             tickets.append(ticket)
 
-            print(f"It has loaded:) {len(tickets)} tickets from {filename}")
-            return tickets
+        print(f"It has loaded:) {len(tickets)} tickets from {filename}")
+        return tickets
 
     except FileNotFoundError:
-            print(d"Hmmm.. There is an errorrrr | {filename} hasn't been found")
-            return []
-        except Exception as e:
-            print(f"There has been an errprw tih reading the CSV file unfrortunately mate {e}")
-            return []
+        print(f"Hmmm.. There is an errorrrr | {filename} hasn't been found")
+        return []
+    except Exception as e:
+        print(f"There has been an errprw tih reading the CSV file unfrortunately mate {e}")
+        return []
 
 tickets = load_tickets_from_csv("mobile_products.csv")
 
@@ -46,18 +45,7 @@ if not tickets:
         TicketType("Single Journey Adult", 2.50, 7),
         TicketType("Single Journey Child", 1.70, 8),
         ]
-
-tickets = [
-     TicketType("Dayrider Adult", 4.80, 1), # All-day travel
-     TicketType("Dayrider Group", 9.60, 3),
-     TicketType("Weekly Ticket Adult", 19.00, 4),
-     TicketType("Weekly Ticket Child", 13.00, 5),
-     TicketType("Mango Monthly", 65.00, 6),
-     TicketType("Single Journey Adult", 2.50, 7),
-     TicketType("Single Journey Child", 1.70, 8),
-     ]
-     
-# we need to first inroduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
+#we need to first inroduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
 options = [("1: View All Available Tickets "), ("Option 2: Select A Specific Ticket To purchase "), ("Option 3: Exit Ticketing Programme")]
 
 #so above we made the varable as to where we can ask them if they even want to get a ticket in the first placee and now we will introudce the actual programme
