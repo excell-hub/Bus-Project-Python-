@@ -1,5 +1,51 @@
 
 from TicketType_Class import TicketType # rearranged my code to start with importing the ticket class 
+import pandas as pd
+
+def load_tickets_from_csv(filename="mobile_products.csv"):
+    tickets = []
+
+    try:#makes sure it reads the csv file earlier mentioned 
+        df = pd.read_csv(filename)
+               #for each e=index adn row it iterates through the dataframe using the attatched method
+        for index, row in df.iterrows():
+             #converting it to pounds by finding topupprice row and divindsing it 
+            price_in_pounds = row['topup_price_in_pence']/100
+
+            ticket = TicketType(
+                name=row['topup_title'],
+                price=price_in_pounds,
+                ticket_id=index + 1,
+                description=row['topup_description'],
+                category=row['category_title'],
+                duration=f"{row['topup_entitlement_value']} {row['topup_entitlement_unit']}" if pd.notna(row['topup_entitlement_value']) else "Flexible")
+
+            tickets.append(ticket)
+
+            print(f"It has loaded:) {len(tickets)} tickets from {filename}")
+            return tickets
+
+    except FileNotFoundError:
+            print(d"Hmmm.. There is an errorrrr | {filename} hasn't been found")
+            return []
+        except Exception as e:
+            print(f"There has been an errprw tih reading the CSV file unfrortunately mate {e}")
+            return []
+
+tickets = load_tickets_from_csv("mobile_products.csv")
+
+if not tickets:
+    print("We will use the sample/placeholder data instead for now please, sorry about that")
+
+    tickets = [
+        TicketType("Dayrider Adult", 4.80, 1), # All-day travel
+        TicketType("Dayrider Group", 9.60, 3),
+        TicketType("Weekly Ticket Adult", 19.00, 4),
+        TicketType("Weekly Ticket Child", 13.00, 5),
+        TicketType("Mango Monthly", 65.00, 6),
+        TicketType("Single Journey Adult", 2.50, 7),
+        TicketType("Single Journey Child", 1.70, 8),
+        ]
 
 tickets = [
      TicketType("Dayrider Adult", 4.80, 1), # All-day travel
