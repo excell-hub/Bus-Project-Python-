@@ -159,7 +159,7 @@ try:
         for option in options:
             print(option)
             
-        choice = int(input("\nWhat option would you like to pick please, enter either 1 or 2 or if you would like to exit 3: "))#underneath all this we then use input and allow user to select
+        choice = int(input("\nWhat option would you like to pick please, enter either 1, 2,3 or 4(admin only): "))#underneath all this we then use input and allow user to select
 
         if choice == 1: #show all the tickets!!! 
             print("\n" + "=" * 40)
@@ -242,4 +242,4 @@ try:
 
             
 except ValueError:# prints if number is not entered 
-    print("Please enter a number (1, 2, or 3), not text please")
+    print("Please enter a number (1, 2, 3 or 4), not text please")
