@@ -45,8 +45,101 @@ if not tickets:
         TicketType("Single Journey Adult", 2.50, 7),
         TicketType("Single Journey Child", 1.70, 8),
         ]
+
+def admin_login(): #creating functions for admin use 
+    "Alright mate lets please check your password :)"
+    print("\n" + "=" * 40)
+    print("Admin Access Only")
+    print("*" * 50)
+
+    password = input("Please input the admin password")
+    if password == "admin123":
+        print("Password Correct | Admin Access Granted")
+        return True
+    else:
+        print("Password Incorrect | Admin Access Denied")
+        return False
+
+def update_ticket_price(tickets):
+    "This allows you to update ticket prices"
+    print("\n" + "=" * 50)
+    print("Udate ticket prices!!!")
+    print("=" * 40)
+
+    for i, ticket in enumerate(tickets, 1):
+        print(f"{i}. {ticket.display()}")
+
+    try:
+        ticket_num = int(input("\nTell me which ticket number, chop chop we aint got all day please? (1-{}: ".format(len(tickets))))
+        if 1 <= ticket_num <= len(tickets):
+            selected_ticket = tickets[ticket_num - 1]
+            print(f"\nTHIS IS THE NEW PRICE!! {selected_ticket.name}: £{selected_ticket.price:.2f}")
+
+            try:
+                new_price = float(input("enter the new price please (e.g., 4.50): £"))
+
+                if new_price > 0:
+                    selected_ticket.price = new_price
+                    print(f"Price update to £{new_price:.2f}")
+
+                    save_choice = input("do you wnana save to csv(i hope so as i need to pass)? (yes/no): ").lower()
+
+                    if save_choice in ["yes", "y"]:
+                        print("All your changes will be saved to the main file mate(fank ya)")
+                    
+                else:#usually wwouldnt be indented this much but it actually responds to the earlier if loop
+                    print("Price needs to be be positive, people cant pay negative")
+            except ValueError:
+                print("Please enter a validddddddddd")
+
+        else:
+            print(f"Alright mate enter a number between 1 and {len(tickets)}")
+
+    except ValueError:
+        print("Please enter a valid number!!!")
+
+def view_tickets_detailed(tickets):
+    "This shows all the detaield bitss and bobs for the ticket information"
+    print("\n" + "=" *50)
+    print("DETAILED TICEKT INFORMATION")
+    print("-" * 40)
+
+    for ticket in tickets:
+        print(ticket.display_full())
+        print("-" * 40)
+
+def view_sales_statistics():
+    "THis shows the sales statistcs"
+    print("\n" + "=" * 40)
+    print("SALES STATISTICS")
+    print("=" * 40)
+
+def admin_menu(tickets):
+    while True:
+        try:
+            admin_choice = int(input("\nIts time!! select an option out of the ones shown abbove^^^ (1:Update, 2:Detailed View, 3:Stats, 4:Exit): "))
+
+            if admin_choice == 1:
+                update_ticket_price(tickets)
+            elif admin_choice == 2:
+                view_tickets_detailed(tickets)
+            elif admin_choice == 3:
+                view_sales_statistics() #placeholder function fpr now
+            elif admin_choice == 4:
+                print("Taking you back to main menu")
+                break
+            else:
+                print("Please select 1-4")
+
+        except ValueError:
+            print("Mate this isnt even a number, please inout a number")
+
 #we need to first inroduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
-options = [("1: View All Available Tickets "), ("Option 2: Select A Specific Ticket To purchase "), ("Option 3: Exit Ticketing Programme")]
+options = [("1: View All Available Tickets "),
+           ("Option 2: Select A Specific Ticket To purchase "),
+           ("Option 3: Exit Ticketing Programme"),
+           ("Option 4:Admin Acess(This is Staff Only)")
+           ]
 
 #so above we made the varable as to where we can ask them if they even want to get a ticket in the first placee and now we will introudce the actual programme
 
@@ -65,8 +158,6 @@ try:
         
         for option in options:
             print(option)
-
-
             
         choice = int(input("\nWhat option would you like to pick please, enter either 1 or 2 or if you would like to exit 3: "))#underneath all this we then use input and allow user to select
 
@@ -142,8 +233,12 @@ try:
             print("Goodbye")
             break
 
+        elif choice == 4:
+            if admin_login():
+                admin_menu(tickets)
+
         else:
-            print("\n Please Enter 1, 2 or 3 only.")            
+            print("\n Please Enter 1, 2, 3 or 4 only.")            
 
             
 except ValueError:# prints if number is not entered 
