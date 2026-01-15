@@ -1,0 +1,80 @@
+ticket_id,name,price,category,duration,description
+1,Bilborough College Academic Year 2025/6,299.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone. No refunds after 31.03.26.
+2,NTU Academic Year 2025/6,299.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone and Outer Zone (including to Brackenhurst). No refunds after 31.03.26.
+3,Student Academic Year Further 2025/6,489.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone and Outer Zone. No refunds after 31.03.26.
+4,Student Academic Year 2025/6,299.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone. No refunds after 31.03.26.
+5,Under 19 Academic Year 2025/6,299.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone. No refunds after 31.03.26.
+6,Under 19 Academic Year Further 2025/6,489.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone and Outer Zone. No refunds after 31.03.26.
+7,UON Academic Year 2025/6,299.0,Academic Year Tickets,Flexible,Unlimited travel on all NCT buses in the City Zone. No refunds after 31.03.26.
+8,Adult Single,3.0,Single Tickets - City Zone,10.0 minutes,Valid for a single journey on any NCT Bus- anywhere!
+9,Adult Single 10 Trips,27.0,Single Tickets - City Zone,10.0 minutes,10 single journeys on any NCT Bus- anywhere!
+10,Under 19 Single,2.0,Single Tickets - City Zone,10.0 minutes,Valid for a single journey on any NCT Bus in the City Zone.
+11,Under 19 Single 10 Trips,18.0,Single Tickets - City Zone,10.0 minutes,Bulk buy 10 x Single journeys and activate when you want for travel on any NCT Bus in the City Zone.
+12,Student Single,2.5,Single Tickets - City Zone,10.0 minutes,Valid for a single journey on any NCT Bus in the City Zone.
+13,Student Single 10 Trips,22.5,Single Tickets - City Zone,10.0 minutes,Bulk buy 10 x Single journeys and activate when you want for travel on any NCT Bus in the City Zone.
+14,Under 22 Single,2.5,Single Tickets - City Zone,10.0 minutes,Valid for a single journey on any NCT Bus in the City Zone.
+15,Under 22 Single 10 Trips,22.5,Single Tickets - City Zone,10.0 minutes,Bulk buy 10 x Single journeys and activate when you want for travel on any NCT Bus in the City Zone. Ticket for 19- 20 and 21 year olds.
+16,Job Seeker Single,1.5,Single Tickets - City Zone,10.0 minutes,Valid for a single journey on any NCT Bus- anywhere! Available to holders of the Jobcentre Plus Travel Discount Card.
+17,Adult 24 Hour Cityrider,5.5,24 Hour Tickets - City Zone,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+18,Adult 24 Hour Cityrider x 5,23.4,24 Hour Tickets - City Zone,1.0 days,Bulk buy 5 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+19,Adult 24 Hour Cityrider x 10,44.4,24 Hour Tickets - City Zone,1.0 days,Bulk buy 10 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+20,Adult 24 Hour Cityrider x 20,84.15,24 Hour Tickets - City Zone,1.0 days,Bulk buy 20 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+21,Adult 24 Hour Cityrider x 50,198.7,24 Hour Tickets - City Zone,1.0 days,Bulk buy 50 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+22,Under 19 24 Hour Cityrider,3.5,24 Hour Tickets - City Zone,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+23,Under 19 24 Hour Cityrider x 5,34.0,24 Hour Tickets - City Zone,1.0 days,Bulk buy 5 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+24,Under 19 24 Hour Cityrider x 10,28.25,24 Hour Tickets - City Zone,1.0 days,Bulk buy 10 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+25,Under 19 24 Hour Cityrider x 20,53.55,24 Hour Tickets - City Zone,1.0 days,Bulk buy 20 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+26,Under 19 24 Hour Cityrider x 50,126.45,24 Hour Tickets - City Zone,1.0 days,Bulk buy 50 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+27,Student 24 Hour Cityrider,4.5,24 Hour Tickets - City Zone,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+28,Student 24 Hour Cityrider x 5,19.15,24 Hour Tickets - City Zone,1.0 days,Bulk buy 5 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+29,Student 24 Hour Cityrider x 10,36.35,24 Hour Tickets - City Zone,1.0 days,Bulk buy 10 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+30,Student 24 Hour Cityrider x 20,68.85,24 Hour Tickets - City Zone,1.0 days,Bulk buy 20 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+31,Student 24 Hour Cityrider x 50,162.55,24 Hour Tickets - City Zone,1.0 days,Bulk buy 50 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+32,Under 22 24 Hour Cityrider,4.5,24 Hour Tickets - City Zone,1.0 days,Unlimited travel on all NCT buses in the City Zone. Ticket for 19- 20 and 21 year olds.
+33,Under 22 24 Hour Cityrider x 5,19.15,24 Hour Tickets - City Zone,1.0 days,Bulk buy 5 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone. Ticket for 19- 20 and 21 year olds.
+34,Under 22 24 Hour Cityrider x 10,36.35,24 Hour Tickets - City Zone,1.0 days,Bulk buy 10 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone. Ticket for 19- 20 and 21 year olds.
+35,Under 22 24 Hour Cityrider x 20,68.85,24 Hour Tickets - City Zone,1.0 days,Bulk buy 20 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone. Ticket for 19- 20 and 21 year olds.
+36,Under 22 24 Hour Cityrider x 50,162.55,24 Hour Tickets - City Zone,1.0 days,Bulk buy 50 x 24 Hour Cityrider tickets and activate when you want for unlimited NCT bus travel in the City Zone.
+37,Grouprider,9.0,Group Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+38,Grouprider,9.0,Group Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+39,Network Grouprider,13.0,Group Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+40,Network Grouprider,13.0,Group Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+41,Adult 7 Day Cityrider,24.75,Season Tickets - City Zone,7.0 days,Unlimited travel on all NCT buses in the City Zone.
+42,Adult 31 Day Cityrider,75.0,Season Tickets - City Zone,31.0 days,Unlimited travel on all NCT buses in the City Zone.
+43,Adult Annual Cityrider,699.0,Season Tickets - City Zone,365.0 days,Unlimited travel on all NCT buses in the City Zone.
+44,Under 19 7 Day Cityrider,14.0,Season Tickets - City Zone,7.0 days,Unlimited travel on all NCT buses in the City Zone.
+45,Under 19 31 Day Cityrider,42.0,Season Tickets - City Zone,31.0 days,Unlimited travel on all NCT buses in the City Zone.
+46,Under 19 Annual Cityrider,349.0,Season Tickets - City Zone,365.0 days,Unlimited travel on all NCT buses in the City Zone.
+47,Student 7 Day Cityrider,20.25,Season Tickets - City Zone,7.0 days,Unlimited travel on all NCT buses in the City Zone.
+48,Student 31 Day Cityrider,60.75,Season Tickets - City Zone,31.0 days,Unlimited travel on all NCT buses in the City Zone.
+49,Student Annual Cityrider,399.0,Season Tickets - City Zone,365.0 days,Unlimited travel on all NCT buses in the City Zone.
+50,Under 22 7 Day Cityrider,20.25,Season Tickets - City Zone,7.0 days,Unlimited travel on all NCT buses in the City Zone. Ticket for 19- 20 and 21 year olds.
+51,Under 22 31 Day Cityrider,60.75,Season Tickets - City Zone,31.0 days,Unlimited travel on all NCT buses in the City Zone. Ticket for 19- 20 and 21 year olds.
+52,Under 22 Annual Cityrider,399.0,Season Tickets - City Zone,365.0 days,Unlimited travel on all NCT buses in the City Zone.
+53,Adult Single,3.0,Network Tickets,10.0 minutes,Valid for a single journey on any NCT Bus- anywhere!
+54,Adult Single 10 Trips,27.0,Network Tickets,10.0 minutes,10 single journeys on any NCT Bus- anywhere!
+55,Adult 24 Hour Network Rider,8.0,Network Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+56,Adult 7 Day Network Rider,28.3,Network Tickets,7.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+57,Adult 31 Day Network Rider,102.5,Network Tickets,31.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+58,Adult Annual Network Rider,999.0,Network Tickets,365.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+59,Under 19 24 Hour Network Rider,6.0,Network Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+60,Under 19 24 Hour Network Rider x 50,198.7,Network Tickets,1.0 days,Bulk buy 50 x 24 Hour tickets and activate when you want for unlimited NCT bus travel in the City Zone and Outer Zone
+61,Under 19 7 Day Network Rider,17.9,Network Tickets,7.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+62,Under 19 31 Day Network Rider,69.3,Network Tickets,31.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+63,Under 19 Annual Network Rider,709.0,Network Tickets,365.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+64,Student 24 Hour Network Rider,7.0,Network Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+65,Student 7 Day Network Rider,25.0,Network Tickets,7.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+66,Student 31 Day Network Rider,90.0,Network Tickets,31.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+67,Student Annual Network Rider,859.0,Network Tickets,365.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+68,Student 24 Hour Network Rider x 50,217.0,Network Tickets,1.0 days,Bulk buy 50 x 24 Hour tickets and activate when you want for unlimited NCT bus travel in the City Zone and Outer Zone
+69,NTU 24 Hour Network Rider x 50,162.55,Network Tickets,1.0 days,Bulk buy 50 x 24 Hour tickets and activate when you want for unlimited NCT bus travel in the City Zone and Outer Zone (incl. Brackenhurst)
+70,Under 22 24 Hour Network Rider,6.0,Network Tickets,1.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone. Ticket for 19- 20 and 21 year olds.
+71,Under 22 7 Day Network Rider,25.0,Network Tickets,7.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone. Ticket for 19- 20 and 21 year olds.
+72,Under 22 31 Day Network Rider,90.0,Network Tickets,31.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone. Ticket for 19- 20 and 21 year olds.
+73,Under 22 Annual Network Rider,859.0,Network Tickets,365.0 days,Unlimited travel on all NCT buses in the City Zone and Outer Zone.
+74,Adult Cityrider,5.5,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+75,Grouprider,9.0,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone until end of service at 04:29.
+76,Grouprider,9.0,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone until end of service at 04:29.
+77,Notts County Day,4.68,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+78,Notts County Group Day,7.65,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone.
+79,Notts County Group Day,7.65,NCT Partners,1.0 days,Unlimited travel on all NCT buses in the City Zone.

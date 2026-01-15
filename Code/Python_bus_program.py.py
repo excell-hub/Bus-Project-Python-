@@ -1,15 +1,16 @@
-from TicketType_Class import TicketType # rearranged my code to start with importing the ticket class 
+from TicketType_Class import TicketType  # rearranged my code to start with importing the ticket class 
 import pandas as pd
 
 def load_tickets_from_csv(filename="mobile_products.csv"):
     tickets = []
 
-    try:#makes sure it reads the csv file earlier mentioned 
+    try:  # makes sure it reads the csv file earlier mentioned 
         df = pd.read_csv(filename)
-               #for each e=index adn row it iterates through the dataframe using the attatched method
+        
+        # for each index and row it iterates through the dataframe using the attached method
         for index, row in df.iterrows():
-             #converting it to pounds by finding topupprice row and divindsing it 
-            price_in_pounds = row['topup_price_in_pence']/100
+            # converting it to pounds by finding topupprice row and dividing it 
+            price_in_pounds = row['topup_price_in_pence'] / 100
 
             ticket = TicketType(
                 name=row['topup_title'],
@@ -17,33 +18,10 @@ def load_tickets_from_csv(filename="mobile_products.csv"):
                 ticket_id=index + 1,
                 description=row['topup_description'],
                 category=row['category_title'],
-                duration=f"{row['topup_entitlement_value']} {row['topup_entitlement_unit']}" if pd.notna(row['topup_entitlement_value']) else "Flexible")
+                duration=f"{row['topup_entitlement_value']} {row['topup_entitlement_unit']}" if pd.notna(row['topup_entitlement_value']) else "Flexible"
+            )
 
             tickets.append(ticket)
-
-def save_tickets_to_csv(tickets, filename-"updated_tickets.csv"):
-    "Saving tickets to a new csv file"
-
-    try:
-        ticket_data = []
-        for i, ticket in enumerate(tickets):
-            ticket_data.append({
-                "ticket_id": i + 1,
-                "name":ticket.name,
-                "price":ticket.price,
-                "category":ticket.category,
-                "duration":ticket.duration,
-                "descriptiom":ticket.description,
-                })
-
-        df = pd.DataFrame(ticket_data)
-        df.to_csv(filename, index=False)
-        print(f"your tickets have been saved to your filename :)")
-        return True
-
-    except Exception as e:
-        print(f"Someting wrongggggg, ther eis an error saving to csv: {e}")
-        return false 
 
         print(f"It has loaded:) {len(tickets)} tickets from {filename}")
         return tickets
@@ -55,28 +33,55 @@ def save_tickets_to_csv(tickets, filename-"updated_tickets.csv"):
         print(f"There has been an errprw tih reading the CSV file unfrortunately mate {e}")
         return []
 
+#this function actually writes to 
+def save_tickets_to_csv(tickets, filename="updated_tickets.csv"):#creates new file 
+    "Saving tickets to a new csv file"
+    
+    try:
+        ticket_data = []
+        for i, ticket in enumerate(tickets):
+            ticket_data.append({
+                "ticket_id": i + 1,
+                "name": ticket.name,
+                "price": ticket.price,
+                "category": ticket.category,
+                "duration": ticket.duration,
+                "description": ticket.description,
+            })
+
+        df = pd.DataFrame(ticket_data)#turns the dt that holds all the data from ticket_data into a table
+        df.to_csv(filename, index=False) # wont show index 
+        print(f"your tickets have been saved to your filename :)")
+        return True
+
+    except Exception as error:
+        print(f"Someting wrongggggg, there is an error saving to csv: {error}")
+        return False
+
+
 tickets = load_tickets_from_csv("mobile_products.csv")
 
 if not tickets:
     print("We will use the sample/placeholder data instead for now please, sorry about that")
 
     tickets = [
-        TicketType("Dayrider Adult", 4.80, 1), # All-day travel
+        TicketType("Dayrider Adult", 4.80, 1),  # All-day travel
         TicketType("Dayrider Group", 9.60, 3),
         TicketType("Weekly Ticket Adult", 19.00, 4),
         TicketType("Weekly Ticket Child", 13.00, 5),
         TicketType("Mango Monthly", 65.00, 6),
         TicketType("Single Journey Adult", 2.50, 7),
         TicketType("Single Journey Child", 1.70, 8),
-        ]
+    ]
 
-def admin_login(): #creating functions for admin use 
+
+def admin_login():  # creating functions for admin use 
     "Alright mate lets please check your password :)"
     print("\n" + "=" * 40)
     print("Admin Access Only")
     print("*" * 50)
 
-    password = input("Please input the admin password")
+    password = input("Please input the admin password: ")
     if password == "admin123":
         print("Password Correct | Admin Access Granted")
         return True
@@ -84,17 +89,18 @@ def admin_login(): #creating functions for admin use
         print("Password Incorrect | Admin Access Denied")
         return False
 
+
 def update_ticket_price(tickets):
     "This allows you to update ticket prices"
     print("\n" + "=" * 50)
-    print("Udate ticket prices!!!")
+    print("Update ticket prices!!!")
     print("=" * 40)
 
     for i, ticket in enumerate(tickets, 1):
         print(f"{i}. {ticket.display()}")
 
     try:
-        ticket_num = int(input("\nTell me which ticket number, chop chop we aint got all day please? (1-{}: ".format(len(tickets))))
+        ticket_num = int(input(f"\nTell me which ticket number, chop chop we aint got all day please? (1-{len(tickets)}): "))
         if 1 <= ticket_num <= len(tickets):
             selected_ticket = tickets[ticket_num - 1]
             print(f"\nTHIS IS THE NEW PRICE!! {selected_ticket.name}: £{selected_ticket.price:.2f}")
@@ -109,9 +115,11 @@ def update_ticket_price(tickets):
                     save_choice = input("do you wnana save to csv(i hope so as i need to pass)? (yes/no): ").lower()
 
                     if save_choice in ["yes", "y"]:
-                        print("All your changes will be saved to the main file mate(fank ya)")
-                    
-                else:#usually wwouldnt be indented this much but it actually responds to the earlier if loop
+                        if save_tickets_to_csv(tickets):
+                            print("All your changes have been saved to the main file mate(fank ya)")
+                        else:
+                            print("Failed to save changes to CSV file")
+                else:  # usually wouldn't be indented this much but it actually responds to the earlier if loop
                     print("Price needs to be be positive, people cant pay negative")
             except ValueError:
                 print("Please enter a validddddddddd")
@@ -122,9 +130,10 @@ def update_ticket_price(tickets):
     except ValueError:
         print("Please enter a valid number!!!")
 
+
 def view_tickets_detailed(tickets):
-    "This shows all the detaield bitss and bobs for the ticket information"
-    print("\n" + "=" *50)
+    "This shows all the detailed bitss and bobs for the ticket information"
+    print("\n" + "=" * 50)
     print("DETAILED TICEKT INFORMATION")
     print("-" * 40)
 
@@ -132,11 +141,13 @@ def view_tickets_detailed(tickets):
         print(ticket.display_full())
         print("-" * 40)
 
+
 def view_sales_statistics():
     "THis shows the sales statistcs"
     print("\n" + "=" * 40)
     print("SALES STATISTICS")
     print("=" * 40)
+
 
 def admin_menu(tickets):
     while True:
@@ -148,7 +159,7 @@ def admin_menu(tickets):
             elif admin_choice == 2:
                 view_tickets_detailed(tickets)
             elif admin_choice == 3:
-                view_sales_statistics() #placeholder function fpr now
+                view_sales_statistics()  # placeholder function fpr now
             elif admin_choice == 4:
                 print("Taking you back to main menu")
                 break
@@ -158,79 +169,80 @@ def admin_menu(tickets):
         except ValueError:
             print("Mate this isnt even a number, please inout a number")
 
-#we need to first inroduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
-options = [("1: View All Available Tickets "),
-           ("Option 2: Select A Specific Ticket To purchase "),
-           ("Option 3: Exit Ticketing Programme"),
-           ("Option 4:Admin Acess(This is Staff Only)")
+
+# we need to first introduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
+options = ["1: View All Available Tickets ",
+           "Option 2: Select A Specific Ticket To purchase ",
+           "Option 3: Exit Ticketing Programme",
+           "Option 4: Admin Access(This is Staff Only)"
            ]
 
-#so above we made the varable as to where we can ask them if they even want to get a ticket in the first placee and now we will introudce the actual programme
+# so above we made the variable as to where we can ask them if they even want to get a ticket in the first placee and now we will introduce the actual programme
 
-welcome = ("Hey there this is the NCTX bus ticketing system, we are more than happy to have you please pick one of the options")
+welcome = "Hey there this is the NCTX bus ticketing system, we are more than happy to have you please pick one of the options"
 print(welcome)
 
-#as mentioned we introduce the programme and use a variable called options carrying the 2 choices the user can make
-#we follow up bny using a for loop FOR every item under the options variable we  call "option"
-# we then print  as option, meaning we are outputting each item in the list
+# as mentioned we introduce the programme and use a variable called options carrying the 2 choices the user can make
+# we follow up by using a for loop FOR every item under the options variable we call "option"
+# we then print as option, meaning we are outputting each item in the list
 
-#seems as though some of my code has disappeared 
+# seems as though some of my code has disappeared 
 
 try:
     while True:
-        print("\n"+ "-" * 40) 
+        print("\n" + "-" * 40)
         
         for option in options:
             print(option)
             
-        choice = int(input("\nWhat option would you like to pick please, enter either 1, 2,3 or 4(admin only): "))#underneath all this we then use input and allow user to select
+        choice = int(input("\nWhat option would you like to pick please, enter either 1, 2, 3 or 4(admin only): "))  # underneath all this we then use input and allow user to select
 
-        if choice == 1: #show all the tickets!!! 
+        if choice == 1:  # show all the tickets!!! 
             print("\n" + "=" * 40)
             print("THESE ARE ALL THE AVAILBALE TICKETS")
             print("=" * 40)
             for ticket in tickets:
-                print(f" {ticket.display()} ") #using the display method created in the class file
+                print(f" {ticket.display()} ")  # using the display method created in the class file
 
-            print("+" * 40) #btw using all of this just helps format everything nicely
+            print("+" * 40)  # btw using all of this just helps format everything nicely
 
-        elif choice == 2: #now this is if theyre money ready and wanna selcet a ticket
+        elif choice == 2:  # now this is if theyre money ready and wanna select a ticket
 
             print("\n" + "=" * 40)
             print("Select A Ticket, Any Ticket :)")
             print("=" * 40)
 
-            #displaying tickets again so they can chose, but this time we use enumerate to index them 
-                                                   #one dictates where it counting/enumerating starts 
-            for i, single_ticket in enumerate(tickets, 1): #enumerate just helps with indexing when looping
+            # displaying tickets again so they can chose, but this time we use enumerate to index them 
+            # one dictates where it counting/enumerating starts 
+            for i, single_ticket in enumerate(tickets, 1):  # enumerate just helps with indexing when looping
                 print(f" {i}. {single_ticket.display()}")
 
             print("=" * 40)
             
-            #allows user to select ticket 
+            # allows user to select ticket 
             try:
                 ticket_choice = int(input(f"\nwhich ticket would you like pleasee? (1-{len(tickets)}): "))
-                #handle user inout depending on input 
+                # handle user input depending on input 
                 if ticket_choice < 1 or ticket_choice > len(tickets):
-                    print(f"ERROR, Please enter  a ticket that is between 1 and {len(tickets)}")
-                    continue #what this does is it skips, the loop, if the stememnt is true, usually used with if loops
+                    print(f"ERROR, Please enter a ticket that is between 1 and {len(tickets)}")
+                    continue  # what this does is it skips the loop, if the statement is true, usually used with if loops
 
-                selected_ticket = tickets[ticket_choice - 1] #we are creating a new variable where
+                selected_ticket = tickets[ticket_choice - 1]  # we are creating a new variable where
 
                 while True:
                     try:
-                        quantity = int(input(f"How many '{selected_ticket.name}' tickets?:"))
+                        quantity = int(input(f"How many '{selected_ticket.name}' tickets?: "))
                         if quantity <= 0:
-                            print("Quanitity must be 1 at least please")
-                            continue # return wack to while true that starts this speicific, looping until we get a proper number put in
+                            print("Quantity must be 1 at least please")
+                            continue  # return wack to while true that starts this specific, looping until we get a proper number put in
                         break
-                    except ValueError: #kind of in my head acts as an elif, pairs with the initial try to handle incorrect inputs elif(Just incase) if anything goes wrong
+                    except ValueError:  # kind of in my head acts as an elif, pairs with the initial try to handle incorrect inputs elif(Just incase) if anything goes wrong
                         print("Please enter a valid number")
 
-                #well kinda self explanatory but yeah this shows the total 
-                total = selected_ticket.price * quantity #here we are recallign the price attribute from the class
+                # well kinda self explanatory but yeah this shows the total 
+                total = selected_ticket.price * quantity  # here we are recalling the price attribute from the class
 
-                #reciept
+                # receipt
                 print("\n" + "=" * 40)
                 print("NCTX TICKET RECEIPT")
                 print("=" * 40)
@@ -245,12 +257,12 @@ try:
                 confirm = input("\nPlease confirm your purchase? (yes/no): ").lower()
 
                 if confirm == "yes" or confirm == "y":
-                    print("Your purchased ticked has been confrimed, thank you for shopping with NCTX!!!")
+                    print("Your purchased ticked has been confirmed, thank you for shopping with NCTX!!!")
                 else:
                     print("Your purchase has unfortunately been cancelled")
         
             except ValueError:
-                print("PLease Enter Valid response")     
+                print("PLease Enter Valid response")
                 
         elif choice == 3:
             print("\nThank you for using NCTX Bus Ticketing System!")
@@ -262,8 +274,7 @@ try:
                 admin_menu(tickets)
 
         else:
-            print("\n Please Enter 1, 2, 3 or 4 only.")            
+            print("\n Please Enter 1, 2, 3 or 4 only.")
 
-            
-except ValueError:# prints if number is not entered 
+except ValueError:  # prints if number is not entered 
     print("Please enter a number (1, 2, 3 or 4), not text please")
