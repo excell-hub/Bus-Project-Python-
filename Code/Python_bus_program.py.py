@@ -21,6 +21,30 @@ def load_tickets_from_csv(filename="mobile_products.csv"):
 
             tickets.append(ticket)
 
+def save_tickets_to_csv(tickets, filename-"updated_tickets.csv"):
+    "Saving tickets to a new csv file"
+
+    try:
+        ticket_data = []
+        for i, ticket in enumerate(tickets):
+            ticket_data.append({
+                "ticket_id": i + 1,
+                "name":ticket.name,
+                "price":ticket.price,
+                "category":ticket.category,
+                "duration":ticket.duration,
+                "descriptiom":ticket.description,
+                })
+
+        df = pd.DataFrame(ticket_data)
+        df.to_csv(filename, index=False)
+        print(f"your tickets have been saved to your filename :)")
+        return True
+
+    except Exception as e:
+        print(f"Someting wrongggggg, ther eis an error saving to csv: {e}")
+        return false 
+
         print(f"It has loaded:) {len(tickets)} tickets from {filename}")
         return tickets
 
