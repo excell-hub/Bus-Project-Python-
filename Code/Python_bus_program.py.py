@@ -90,63 +90,87 @@ def admin_login():  # creating functions for admin use
         return False
 
 
-def update_ticket_price(tickets):
-    "This allows you to update ticket prices"
+def update_ticket_price(tickets): #function to allow us to update prices, kinda self explanatory tbf 
+    "This function allows for chnges to be made to ticket prices"
     print("\n" + "=" * 50)
-    print("Update ticket prices!!!")
+    print("Update ticket prices, dont make them too expensive, cost of living mate")
     print("=" * 40)
 
     for i, ticket in enumerate(tickets, 1):
-        print(f"{i}. {ticket.display()}")
+        print(f"{i}. {ticket.display()}") #using .display which is a method creaeted in the class file 
 
-    try:
-        ticket_num = int(input(f"\nTell me which ticket number, chop chop we aint got all day please? (1-{len(tickets)}): "))
+    try: #variable for ticket number 
+        ticket_num = int(input(f"\nTell me which ticket number pleasee? (1-{len(tickets)}): "))
+        
         if 1 <= ticket_num <= len(tickets):
-            selected_ticket = tickets[ticket_num - 1]
-            print(f"\nTHIS IS THE NEW PRICE!! {selected_ticket.name}: £{selected_ticket.price:.2f}")
+            selected_ticket = tickets[ticket_num - 1] #creating anew ticket to match the new price 
+            print(f"\nSelected: {selected_ticket.name}: £{selected_ticket.price:.2f}")
 
             try:
-                new_price = float(input("enter the new price please (e.g., 4.50): £"))
-
+                new_price = float(input("Enter the new price please (e.g., 4.50): £"))
+                
                 if new_price > 0:
+                    old_price = selected_ticket.price
                     selected_ticket.price = new_price
-                    print(f"Price update to £{new_price:.2f}")
-
-                    save_choice = input("do you wnana save to csv(i hope so as i need to pass)? (yes/no): ").lower()
-
-                    if save_choice in ["yes", "y"]:
-                        if save_tickets_to_csv(tickets):
-                            print("All your changes have been saved to the main file mate(fank ya)")
-                        else:
-                            print("Failed to save changes to CSV file")
-                else:  # usually wouldn't be indented this much but it actually responds to the earlier if loop
-                    print("Price needs to be be positive, people cant pay negative")
+                    print(f"price has been updated from £{old_price:.2f} to £{new_price:.2f}")
+                    
+                    # this will then save it to the csv after it updates
+                    if save_tickets_to_csv(tickets):
+                        print("Yayyyy!!!! the changes have indeed been saved successfully!")
+                    else:
+                        print("Problemmmm :( Changes made but could not save to file")
+                    
+                else:
+                    print("Price needs to be positive mate")
+                    
             except ValueError:
-                print("Please enter a validddddddddd")
-
+                print("Please enter a valid number that makes sense(e.g., 4.50)")
         else:
-            print(f"Alright mate enter a number between 1 and {len(tickets)}")
-
+            print(f"Please enter a number between 1 and {len(tickets)}")
+            
     except ValueError:
-        print("Please enter a valid number!!!")
+        print(" Cmon enter an actual number!")
 
-
-def view_tickets_detailed(tickets):
-    "This shows all the detailed bitss and bobs for the ticket information"
-    print("\n" + "=" * 50)
-    print("DETAILED TICEKT INFORMATION")
-    print("-" * 40)
-
-    for ticket in tickets:
-        print(ticket.display_full())
-        print("-" * 40)
-
-
-def view_sales_statistics():
-    "THis shows the sales statistcs"
+def view_sales_statistics(tickets, sales_history=None):
+    "This willl show sales statistics and is updated to show calculations"
     print("\n" + "=" * 40)
-    print("SALES STATISTICS")
+    print("Sales Stastics & Caclulations")
     print("=" * 40)
+    
+    if not tickets:
+        print("No tickets available for statistics.")
+        return
+    
+    # Calculate some statistics
+    total_tickets = len(tickets)
+    average_price = sum(ticket.price for ticket in tickets) / total_tickets##key tells us what to compare, good as it works not just with basic numbers
+    cheapest_ticket = min(tickets, key=lambda x: x.price) #lambda is kinda like algrebra call the object x then say x.price as thts twhat we lookin for 
+    most_expensive_ticket = max(tickets, key=lambda x: x.price)
+    
+    # kind of filter out/separate tickets into categroies using for loops and allocate them to variables
+    budget_tickets = [t for t in tickets if t.price < 5]#this is called list ocmpreension, your creating a list out of another list
+    mid_tickets = [t for t in tickets if 5 <= t.price < 20]
+    premium_tickets = [t for t in tickets if t.price >= 20]
+    
+    print(f"Total ticket T=types: {total_tickets}")
+    print(f"The average ticket price: £{average_price:.2f}")
+    print(f"Most Expensive: {most_expensive_ticket.name} - £{most_expensive_ticket.price:.2f}")
+    print(f"Cheapest: {cheapest_ticket.name} - £{cheapest_ticket.price:.2f}")
+    print()#price options belowwww
+    print("Price Categories:")
+    print(f" Budget (<£5): {len(budget_tickets)} tickets")
+    print(f" Mid (£5-£20): {len(mid_tickets)} tickets")
+    print(f" Premium (£20+): {len(premium_tickets)} tickets")
+    print()
+    
+    # additionally calculate potential revenue examples
+    print("Example Calculations:")
+    for i, ticket in enumerate(tickets[:3], 1):  # Show for first 3 tickets
+        print(f"\nExample {i}: {ticket.name}")
+        print(f"   Price: £{ticket.price:.2f}")
+        print(f"   5 tickets would cost: £{ticket.price * 5:.2f}")
+        print(f"   10 tickets would cost: £{ticket.price * 10:.2f}")
+        print(f"   20 tickets would cost: £{ticket.price * 20:.2f}")
 
 
 def admin_menu(tickets):
@@ -159,7 +183,7 @@ def admin_menu(tickets):
             elif admin_choice == 2:
                 view_tickets_detailed(tickets)
             elif admin_choice == 3:
-                view_sales_statistics()  # placeholder function fpr now
+                view_sales_statistics(tickets)  # placeholder function fpr now
             elif admin_choice == 4:
                 print("Taking you back to main menu")
                 break
