@@ -2,27 +2,13 @@ from TicketType_Class import TicketType  # rearranged my code to start with impo
 import pandas as pd
 import datetime
 
-def save_tickets_to_csv(tickets):
-    """This will save alllll of your tickets to a CSV file"""
-    try:
-        with open('updated_tickets.csv', 'w') as f:
-            f.write("name,price,description,category\n")#f.write is hppw you write text to a file in python so thats what its doing here 
-            for ticket in tickets: # below simply says for each ticket in tickets write the following 
-                f.write(f"{ticket.name},{ticket.price},{ticket.description},{ticket.category}\n")
-        print("Saved to updated_tickets.csv")
-        return True
-    except:
-        print("Couldn't save file")
-        return False
-
-# --
 def show_simple_stats(tickets):
-    """Display stats"""
+    """This will save alllll of your tickets to a CSV file"""
     print("\n=== Ticket Statistics ===")
     print(f"Total tickets: {len(tickets)}")
     
     if tickets:
-        # as used alter fr admin this helps find cheapest and most expensive tickets 
+        # as used later for admin this helps find cheapest and most expensive tickets 
         cheapest = min(tickets, key=lambda x: x.price)
         expensive = max(tickets, key=lambda x: x.price)
         
@@ -32,6 +18,7 @@ def show_simple_stats(tickets):
         # calcualting the averafe here then loading it frmo the csv file for use 
         avg = sum(t.price for t in tickets) / len(tickets)
         print(f"Average price: £{avg:.2f}")
+
 def load_tickets_from_csv(filename="mobile_products.csv"):
     tickets = []
 
@@ -92,8 +79,12 @@ def save_tickets_to_csv(tickets, filename="updated_tickets.csv"):#creates new fi
 
 tickets = load_tickets_from_csv("mobile_products.csv")
 
+# Add at the top with other variables
+customer_purchases = []
+
+
 if not tickets:
-    print("We will use the sample/placeholder data instead for now please, sorry about that")
+    print("We will use the sample/placeholder data instead for now please, sorry about that mate")
 
     tickets = [
         TicketType("Dayrider Adult", 4.80, 1),  # All-day travel
@@ -104,6 +95,7 @@ if not tickets:
         TicketType("Single Journey Adult", 2.50, 7),
         TicketType("Single Journey Child", 1.70, 8),
     ]
+
 
 
 def admin_login():  # creating functions for admin use 
@@ -172,7 +164,7 @@ def view_sales_statistics(tickets, sales_history=None):
         print("No tickets available for statistics.")
         return
     
-    # Calculate some statistics
+    # Calculatess some statistics
     total_tickets = len(tickets)
     average_price = sum(ticket.price for ticket in tickets) / total_tickets##key tells us what to compare, good as it works not just with basic numbers
     cheapest_ticket = min(tickets, key=lambda x: x.price) #lambda is kinda like algrebra call the object x then say x.price as thts twhat we lookin for 
@@ -308,7 +300,7 @@ try:
                 ticket_choice = int(input(f"\nwhich ticket would you like pleasee? (1-{len(tickets)}): "))
                 # handle user input depending on input 
                 if ticket_choice < 1 or ticket_choice > len(tickets):
-                    print(f"ERROR, Please enter a ticket that is between 1 and {len(tickets)}")
+                    print(f"ERROR, Come on now, pleaseee enter a ticket that is between 1 and {len(tickets)}")
                     continue  # what this does is it skips the loop, if the statement is true, usually used with if loops
 
                 selected_ticket = tickets[ticket_choice - 1]  # we are creating a new variable where
@@ -341,7 +333,20 @@ try:
                 confirm = input("\nPlease confirm your purchase? (yes/no): ").lower()
 
                 if confirm == "yes" or confirm == "y":
+                    # Record the purchase
+                    customer_purchases.append({
+                        "ticket": selected_ticket.name,
+                        "quantity": quantity,
+                        "total": total,
+                        "time": datetime.datetime.now().strftime("%H:%M:%S")
+                    })
+                    
                     print("Your purchased ticked has been confirmed, thank you for shopping with NCTX!!!")
+                    
+                    # Show purchase stats
+                    print(f"\n Today's purchases: {len(customer_purchases)}")
+                    today_total = sum(p["total"] for p in customer_purchases)
+                    print(f"   Total revenue today: £{today_total:.2f}")
                 else:
                     print("Your purchase has unfortunately been cancelled")
         
