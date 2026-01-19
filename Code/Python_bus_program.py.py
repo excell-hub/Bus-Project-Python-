@@ -173,6 +173,23 @@ def view_sales_statistics(tickets, sales_history=None):
         print(f"   20 tickets would cost: £{ticket.price * 20:.2f}")
 
 
+def view_tickets_detailed(tickets):
+    """Show all detailed ticket information"""
+    print("\n" + "=" * 50)
+    print("DETAILED TICKET INFORMATION")
+    print("=" * 50)
+    
+    if not tickets:
+        print("No tickets available.")
+        return
+    
+    for i, ticket in enumerate(tickets, 1):
+        print(f"\n[{i}] {ticket.display()}")
+        print(f"   Category: {ticket.category}")
+        print(f"   Duration: {ticket.duration}")
+        print(f"   Description: {ticket.description}")
+        print("-" * 50)
+
 def admin_menu(tickets):
     while True:
         try:

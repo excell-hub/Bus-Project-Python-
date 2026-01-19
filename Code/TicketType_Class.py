@@ -25,7 +25,7 @@ class TicketType:  #here we are just I guess starting off the class,similar to a
         
         return base_info
     
-    def display_full(self):  # NEW METHOD
+    def display_full(self):  # new method to display fdetail 
         # Show ALL information for detailed view
         return f"""
 Ticket ID: {self.ticket_id}
