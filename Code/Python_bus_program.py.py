@@ -1,11 +1,42 @@
 from TicketType_Class import TicketType  # rearranged my code to start with importing the ticket class 
 import pandas as pd
+import datetime
 
+def save_tickets_to_csv(tickets):
+    """This will save alllll of your tickets to a CSV file"""
+    try:
+        with open('updated_tickets.csv', 'w') as f:
+            f.write("name,price,description,category\n")#f.write is hppw you write text to a file in python so thats what its doing here 
+            for ticket in tickets: # below simply says for each ticket in tickets write the following 
+                f.write(f"{ticket.name},{ticket.price},{ticket.description},{ticket.category}\n")
+        print("Saved to updated_tickets.csv")
+        return True
+    except:
+        print("Couldn't save file")
+        return False
+
+# --
+def show_simple_stats(tickets):
+    """Display stats"""
+    print("\n=== Ticket Statistics ===")
+    print(f"Total tickets: {len(tickets)}")
+    
+    if tickets:
+        # as used alter fr admin this helps find cheapest and most expensive tickets 
+        cheapest = min(tickets, key=lambda x: x.price)
+        expensive = max(tickets, key=lambda x: x.price)
+        
+        print(f"Cheapest: {cheapest.name} - £{cheapest.price}")
+        print(f"Most expensive: {expensive.name} - £{expensive.price}")
+        
+        # calcualting the averafe here then loading it frmo the csv file for use 
+        avg = sum(t.price for t in tickets) / len(tickets)
+        print(f"Average price: £{avg:.2f}")
 def load_tickets_from_csv(filename="mobile_products.csv"):
     tickets = []
 
     try:  # makes sure it reads the csv file earlier mentioned 
-        df = pd.read_csv(filename)
+        df = pd.read_csv(filename) # turning it into a data frame 
         
         # for each index and row it iterates through the dataframe using the attached method
         for index, row in df.iterrows():
@@ -192,23 +223,35 @@ def view_tickets_detailed(tickets):
 
 def admin_menu(tickets):
     while True:
+        print("\n" + "=" * 40)
+        print("ADMIN MENU :)")
+        print("=" * 40)
+        print("1. Update Ticket Prices")
+        print("2. View Detailed Ticket Info") 
+        print("3. View Sales Statistics")
+        print("4. Save Tickets to CSV File")
+        print("5. Exit to Main Menu")
+        print("=" * 40)
+        
         try:
-            admin_choice = int(input("\nIts time!! select an option out of the ones shown abbove^^^ (1:Update, 2:Detailed View, 3:Stats, 4:Exit): "))
-
+            admin_choice = int(input("\nSelect option (1-5): "))
+            
             if admin_choice == 1:
                 update_ticket_price(tickets)
             elif admin_choice == 2:
                 view_tickets_detailed(tickets)
             elif admin_choice == 3:
-                view_sales_statistics(tickets)  # placeholder function fpr now
+                show_simple_stats(tickets)  #additionally shows simple stats if wanted 
             elif admin_choice == 4:
+                save_tickets_to_csv(tickets)  #this is a new function taht allows for saving 
+            elif admin_choice == 5:
                 print("Taking you back to main menu")
                 break
             else:
-                print("Please select 1-4")
-
+                print("Please select 1-5")
+                
         except ValueError:
-            print("Mate this isnt even a number, please inout a number")
+            print("Please enter a number (1-5)")
 
 
 # we need to first introduce the programme itself, with it being a ticket machine this means we will need to explain to them what it does
